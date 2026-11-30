@@ -1,0 +1,315 @@
+<title>착한구두 광주점 촬영리스트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --surface2: #f0efeb;
+    --border: #e3e1dc;
+    --fg: #1a1916;
+    --fg2: #5c5a55;
+    --fg3: #9a9893;
+    --accent: #c8552a;
+    --accent-bg: #fdf1ed;
+    --green: #2a8a55;
+    --green-bg: #ebf7f1;
+    --bar-used: #c8552a;
+    --bar-remain: #e8e5df;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161513;
+      --surface: #201e1b;
+      --surface2: #2a2824;
+      --border: #383530;
+      --fg: #f0ede8;
+      --fg2: #a5a29c;
+      --fg3: #68665f;
+      --accent: #e06b44;
+      --accent-bg: #2a1a14;
+      --green: #45b374;
+      --green-bg: #122a1e;
+      --bar-used: #e06b44;
+      --bar-remain: #2e2c27;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161513;
+    --surface: #201e1b;
+    --surface2: #2a2824;
+    --border: #383530;
+    --fg: #f0ede8;
+    --fg2: #a5a29c;
+    --fg3: #68665f;
+    --accent: #e06b44;
+    --accent-bg: #2a1a14;
+    --green: #45b374;
+    --green-bg: #122a1e;
+    --bar-used: #e06b44;
+    --bar-remain: #2e2c27;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
+    margin: 0;
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+  }
+
+  .page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px max(16px, env(safe-area-inset-left, 0px)) 48px max(16px, env(safe-area-inset-right, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Header */
+  .title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 2px;
+    color: var(--fg);
+  }
+  .subtitle {
+    font-size: 13px;
+    color: var(--fg3);
+    margin-bottom: 24px;
+  }
+
+  /* Budget block */
+  .budget-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+  .budget-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    margin-bottom: 10px;
+  }
+  .budget-numbers {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 10px;
+  }
+  .budget-used {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .budget-unit { font-size: 15px; font-weight: 500; }
+  .budget-total {
+    font-size: 13px;
+    color: var(--fg3);
+    text-align: right;
+  }
+  .budget-total strong { color: var(--fg2); }
+  .bar-track {
+    height: 8px;
+    background: var(--bar-remain);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--bar-used);
+    border-radius: 999px;
+    width: 82%; /* 2,050,000 / 2,500,000 */
+  }
+  .budget-remain {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--fg3);
+  }
+  .budget-remain .remain-val { color: var(--green); font-weight: 600; }
+
+  /* Table */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  thead tr {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+  thead th {
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    white-space: nowrap;
+  }
+  thead th.r { text-align: right; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr:last-child { border-bottom: none; }
+
+  td {
+    padding: 13px 16px;
+    vertical-align: middle;
+  }
+  td.r { text-align: right; }
+
+  .name {
+    font-weight: 600;
+    color: var(--fg);
+    display: block;
+  }
+  .ig-link {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--accent);
+    text-decoration: none;
+    margin-top: 2px;
+    opacity: 0.8;
+  }
+  .ig-link:hover { opacity: 1; }
+
+  .price { font-weight: 600; }
+
+  .date-chip {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--fg2);
+  }
+
+  .prepaid {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #ede9fb;
+    color: #6b4fa8;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .prepaid {
+      background: #1f1830;
+      color: #9b82d4;
+    }
+  }
+  :root[data-theme="dark"] .prepaid {
+    background: #1f1830;
+    color: #9b82d4;
+  }
+</style>
+
+<div class="page">
+  <h1 class="title">착한구두 광주점 촬영리스트</h1>
+  <div class="subtitle">2026년 12월 · 인플루언서 6명</div>
+
+  <!-- Budget -->
+  <div class="budget-block">
+    <div class="budget-label">예산 현황</div>
+    <div class="budget-numbers">
+      <div class="budget-used">2,050,000<span class="budget-unit">원</span></div>
+      <div class="budget-total">총 예산<br><strong>2,500,000원</strong></div>
+    </div>
+    <div class="bar-track">
+      <div class="bar-fill"></div>
+    </div>
+    <div class="budget-remain">
+      <span>집행률 82%</span>
+      <span class="remain-val">잔여 450,000원</span>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>아이디</th>
+          <th class="r">단가</th>
+          <th>촬영날짜</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="name">ssu.blog_</span>
+            <a class="ig-link" href="https://www.instagram.com/ssu.blog_/reels/" target="_blank">Instagram ↗</a>
+          </td>
+          <td class="r price">300,000</td>
+          <td><span class="date-chip">12.4</span></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="name">jollypong_o.o</span>
+            <a class="ig-link" href="https://www.instagram.com/jollypong_o.o" target="_blank">Instagram ↗</a>
+          </td>
+          <td class="r price">250,000</td>
+          <td><span class="date-chip">12.4</span></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="name">adele_1017<span class="prepaid">선입금</span></span>
+            <a class="ig-link" href="https://www.instagram.com/adele_1017/reels/" target="_blank">Instagram ↗</a>
+          </td>
+          <td class="r price">350,000</td>
+          <td><span class="date-chip">12.5</span></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="name">gyun_foodstory<span class="prepaid">선입금</span></span>
+            <a class="ig-link" href="https://www.instagram.com/gyun_foodstory/" target="_blank">Instagram ↗</a>
+          </td>
+          <td class="r price">250,000</td>
+          <td><span class="date-chip">12.7</span></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="name">minggeurae</span>
+            <a class="ig-link" href="https://www.instagram.com/minggeurae/reels/" target="_blank">Instagram ↗</a>
+          </td>
+          <td class="r price">400,000</td>
+          <td><span class="date-chip">12.9</span></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="name">ruyuan_food</span>
+            <a class="ig-link" href="https://www.instagram.com/ruyuan_food/reels/" target="_blank">Instagram ↗</a>
+          </td>
+          <td class="r price">500,000</td>
+          <td><span class="date-chip">12.12</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
