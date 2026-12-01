@@ -279,6 +279,71 @@
     white-space: nowrap;
   }
 
+  /* ── DM 칩 ── */
+  .dm-chip {
+    display: inline-block;
+    background: #ebf4ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #1d4ed8;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .dm-chip { background: #1e2a4a; border-color: #2d4a7a; color: #60a5fa; }
+  }
+  :root[data-theme="dark"] .dm-chip { background: #1e2a4a; border-color: #2d4a7a; color: #60a5fa; }
+
+  /* ── DM 바텀시트 ── */
+  .dm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 200;
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .dm-overlay.open { opacity: 1; pointer-events: all; }
+  .dm-sheet {
+    background: var(--surface);
+    border-radius: 20px 20px 0 0;
+    padding: 20px 20px max(24px, env(safe-area-inset-bottom, 24px));
+    width: 100%;
+    max-height: 72vh;
+    overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform 0.25s cubic-bezier(0.32,0.72,0,1);
+  }
+  .dm-overlay.open .dm-sheet { transform: translateY(0); }
+  .dm-handle {
+    width: 36px; height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 0 auto 16px;
+  }
+  .dm-label {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--fg3); margin-bottom: 10px;
+  }
+  .dm-msg {
+    white-space: pre-wrap;
+    font-size: 14px; line-height: 1.75;
+    color: var(--fg);
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+  }
+  .dm-msg:active { opacity: 0.7; }
+  .dm-hint { font-size: 11px; color: var(--fg3); text-align: center; margin-top: 8px; }
+
   /* copy on tap */
   .name {
     cursor: pointer;
@@ -361,37 +426,38 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>아이디</th><th class="r">단가</th><th>촬영날짜</th></tr>
+          <tr><th>아이디</th><th class="r">단가</th><th>비고</th><th>촬영날짜</th></tr>
         </thead>
         <tbody>
           <tr>
             <td><span class="name">ssu.blog_</span><a class="ig-link" href="https://www.instagram.com/ssu.blog_/reels/" target="_blank">Instagram ↗</a></td>
-            <td class="r price">300,000</td>
+            <td class="r price">300,000</td><td></td>
             <td><span class="date-chip">12.4</span></td>
           </tr>
           <tr>
             <td><span class="name">jollypong_o.o</span><a class="ig-link" href="https://www.instagram.com/jollypong_o.o" target="_blank">Instagram ↗</a></td>
-            <td class="r price">250,000</td>
+            <td class="r price">250,000</td><td></td>
             <td><span class="date-chip">12.4</span></td>
           </tr>
           <tr>
             <td><span class="name">adele_1017<span class="prepaid">선입금</span></span><a class="ig-link" href="https://www.instagram.com/adele_1017/reels/" target="_blank">Instagram ↗</a></td>
-            <td class="r price">350,000</td>
+            <td class="r price">350,000</td><td></td>
             <td><span class="date-chip">12.5</span></td>
           </tr>
           <tr>
             <td><span class="name">gyun_foodstory<span class="prepaid">선입금</span></span><a class="ig-link" href="https://www.instagram.com/gyun_foodstory/" target="_blank">Instagram ↗</a></td>
-            <td class="r price">250,000</td>
+            <td class="r price">250,000</td><td></td>
             <td><span class="date-chip">12.7</span></td>
           </tr>
           <tr>
             <td><span class="name">minggeurae</span><a class="ig-link" href="https://www.instagram.com/minggeurae/reels/" target="_blank">Instagram ↗</a></td>
             <td class="r price">400,000</td>
+            <td><span class="dm-chip" onclick="showDM('minggeurae')">DM ↗</span></td>
             <td><span class="date-chip">12.9</span></td>
           </tr>
           <tr>
             <td><span class="name">ruyuan_food</span><a class="ig-link" href="https://www.instagram.com/ruyuan_food/reels/" target="_blank">Instagram ↗</a></td>
-            <td class="r price">500,000</td>
+            <td class="r price">500,000</td><td></td>
             <td><span class="date-chip">12.12</span></td>
           </tr>
         </tbody>
@@ -568,7 +634,7 @@
           <tr>
             <td><span class="name">heredaegu<span class="prepaid">선입금</span></span><a class="ig-link" href="https://www.instagram.com/heredaegu/reels/" target="_blank">Instagram ↗</a></td>
             <td class="r price">600,000</td>
-            <td></td>
+            <td><span class="dm-chip" onclick="showDM('daegu3')">DM ↗</span></td>
             <td><span class="date-chip">12.7</span></td>
           </tr>
           <tr>
@@ -597,6 +663,16 @@
 
 <div class="copy-toast" id="toast"></div>
 
+<!-- DM 바텀시트 -->
+<div class="dm-overlay" id="dm-overlay">
+  <div class="dm-sheet">
+    <div class="dm-handle"></div>
+    <div class="dm-label">선입금 안내 DM</div>
+    <div class="dm-msg" id="dm-msg"></div>
+    <div class="dm-hint">탭하면 복사</div>
+  </div>
+</div>
+
 <script>
   function switchTab(btn, id) {
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
@@ -605,14 +681,39 @@
     btn.classList.add('active');
   }
 
-  /* tap-to-copy for .name elements */
-  let toastTimer;
-  document.addEventListener('click', function(e) {
-    const name = e.target.closest('.name');
-    if (!name) return;
-    const text = name.firstChild.textContent.trim();
+  var DM_MESSAGES = {
+    minggeurae: '안녕하세요 minggeurae님 :)\n착한구두+앰플레이그라운드 콘텐츠 선입금 안내드립니다.\n\n· 선입금: 800,000원\n· 계좌: 우리은행 (주)엠지알\n\n입금 확인 부탁드립니다.\n잔금 80,000원(부가세)은 세금계산서 발행 후 처리해드릴게요.',
+    daegu3: '안녕하세요 :)\n착한구두 대구 콘텐츠 선입금 안내드립니다.\n\n· 선입금: 1,000,000원\n· 계좌: 하나은행 윤성호\n\n입금 확인 부탁드립니다.\n잔금 100,000원(부가세)은 세금계산서 발행 후 처리해드릴게요.'
+  };
+
+  function showDM(id) {
+    document.getElementById('dm-msg').textContent = DM_MESSAGES[id] || '';
+    document.getElementById('dm-overlay').classList.add('open');
+  }
+
+  document.getElementById('dm-overlay').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+
+  document.getElementById('dm-msg').addEventListener('click', function() {
+    var text = this.textContent;
     navigator.clipboard.writeText(text).then(function() {
-      const toast = document.getElementById('toast');
+      var toast = document.getElementById('toast');
+      toast.textContent = 'DM 메시지 복사됨';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { toast.classList.remove('show'); }, 1600);
+    });
+  });
+
+  /* tap-to-copy for .name elements */
+  var toastTimer;
+  document.addEventListener('click', function(e) {
+    var name = e.target.closest('.name');
+    if (!name) return;
+    var text = name.firstChild.textContent.trim();
+    navigator.clipboard.writeText(text).then(function() {
+      var toast = document.getElementById('toast');
       toast.textContent = '@' + text.replace(/^@/, '') + ' 복사됨';
       toast.classList.add('show');
       clearTimeout(toastTimer);
