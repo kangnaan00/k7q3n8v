@@ -266,6 +266,34 @@
   }
   .ig-link:hover { opacity: 1; }
   .price { font-weight: 600; }
+
+  /* copy on tap */
+  .name {
+    cursor: pointer;
+    position: relative;
+  }
+  .name:active { opacity: 0.6; }
+  .copy-toast {
+    position: fixed;
+    bottom: max(28px, env(safe-area-inset-bottom, 28px));
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 20px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s, transform 0.15s;
+    z-index: 999;
+  }
+  .copy-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
   .date-chip {
     display: inline-block;
     background: var(--surface2);
@@ -482,6 +510,8 @@
   </div><!-- /tab-seoul -->
 </div>
 
+<div class="copy-toast" id="toast"></div>
+
 <script>
   function switchTab(btn, id) {
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
@@ -489,4 +519,19 @@
     document.getElementById('tab-' + id).classList.add('active');
     btn.classList.add('active');
   }
+
+  /* tap-to-copy for .name elements */
+  let toastTimer;
+  document.addEventListener('click', function(e) {
+    const name = e.target.closest('.name');
+    if (!name) return;
+    const text = name.firstChild.textContent.trim();
+    navigator.clipboard.writeText(text).then(function() {
+      const toast = document.getElementById('toast');
+      toast.textContent = '@' + text.replace(/^@/, '') + ' 복사됨';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { toast.classList.remove('show'); }, 1600);
+    });
+  });
 </script>
