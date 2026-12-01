@@ -1,4 +1,5 @@
-<title>착한구두 광주점 촬영리스트</title>
+<title>착한구두 촬영리스트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
   :root {
@@ -65,12 +66,11 @@
   .page {
     max-width: 640px;
     margin: 0 auto;
-    padding: 32px max(16px, env(safe-area-inset-left, 0px)) 48px max(16px, env(safe-area-inset-right, 0px));
+    padding: 32px max(16px, env(safe-area-inset-left, 0px)) 48px;
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
 
-  /* Header */
   .title {
     font-size: 20px;
     font-weight: 700;
@@ -80,10 +80,39 @@
   .subtitle {
     font-size: 13px;
     color: var(--fg3);
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
-  /* Budget block */
+  /* ── Tab nav ── */
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    padding: 9px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    background: none;
+    color: var(--fg3);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.15s, border-color 0.15s;
+    font-family: inherit;
+  }
+  .tab-btn:hover { color: var(--fg2); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* ── Budget block ── */
   .budget-block {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -127,7 +156,6 @@
     height: 100%;
     background: var(--bar-used);
     border-radius: 999px;
-    width: 82%; /* 2,050,000 / 2,500,000 */
   }
   .budget-remain {
     display: flex;
@@ -138,20 +166,71 @@
   }
   .budget-remain .remain-val { color: var(--green); font-weight: 600; }
 
-  /* Table */
+  /* ── Summary cards (서울) ── */
+  .summary-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .s-label {
+    font-size: 11px;
+    color: var(--fg3);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .s-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .s-unit { font-size: 13px; font-weight: 500; }
+  .s-sub {
+    font-size: 11px;
+    color: var(--fg3);
+    margin-top: 3px;
+  }
+
+  /* ── Branch section (서울) ── */
+  .branch-section { margin-bottom: 20px; }
+  .branch-header {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .branch-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── Table ── */
   .table-wrap {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
   }
-
   table {
     width: 100%;
     border-collapse: collapse;
     font-size: 14px;
   }
-
   thead tr {
     background: var(--surface2);
     border-bottom: 1px solid var(--border);
@@ -167,16 +246,9 @@
     white-space: nowrap;
   }
   thead th.r { text-align: right; }
-
-  tbody tr {
-    border-bottom: 1px solid var(--border);
-  }
+  tbody tr { border-bottom: 1px solid var(--border); }
   tbody tr:last-child { border-bottom: none; }
-
-  td {
-    padding: 13px 16px;
-    vertical-align: middle;
-  }
+  td { padding: 13px 16px; vertical-align: middle; }
   td.r { text-align: right; }
 
   .name {
@@ -193,9 +265,7 @@
     opacity: 0.8;
   }
   .ig-link:hover { opacity: 1; }
-
   .price { font-weight: 600; }
-
   .date-chip {
     display: inline-block;
     background: var(--surface2);
@@ -206,7 +276,6 @@
     font-weight: 500;
     color: var(--fg2);
   }
-
   .prepaid {
     display: inline-block;
     font-size: 10px;
@@ -219,97 +288,205 @@
     vertical-align: middle;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .prepaid {
-      background: #1f1830;
-      color: #9b82d4;
-    }
+    :root:not([data-theme="light"]) .prepaid { background: #1f1830; color: #9b82d4; }
   }
-  :root[data-theme="dark"] .prepaid {
-    background: #1f1830;
-    color: #9b82d4;
-  }
+  :root[data-theme="dark"] .prepaid { background: #1f1830; color: #9b82d4; }
 </style>
 
 <div class="page">
-  <h1 class="title">착한구두 광주점 촬영리스트</h1>
-  <div class="subtitle">2026년 12월 · 인플루언서 6명</div>
+  <h1 class="title">착한구두 촬영리스트</h1>
+  <div class="subtitle">2026년 12월</div>
 
-  <!-- Budget -->
-  <div class="budget-block">
-    <div class="budget-label">예산 현황</div>
-    <div class="budget-numbers">
-      <div class="budget-used">2,050,000<span class="budget-unit">원</span></div>
-      <div class="budget-total">총 예산<br><strong>2,500,000원</strong></div>
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="gwangju" onclick="switchTab(this,'gwangju')">광주점</button>
+    <button class="tab-btn" data-tab="seoul" onclick="switchTab(this,'seoul')">서울</button>
+  </div>
+
+  <!-- ══ 광주점 ══ -->
+  <div id="tab-gwangju" class="tab-pane active">
+    <div class="budget-block">
+      <div class="budget-label">예산 현황</div>
+      <div class="budget-numbers">
+        <div class="budget-used">2,050,000<span class="budget-unit">원</span></div>
+        <div class="budget-total">총 예산<br><strong>2,500,000원</strong></div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+      <div class="budget-remain">
+        <span>집행률 82%</span>
+        <span class="remain-val">잔여 450,000원</span>
+      </div>
     </div>
-    <div class="bar-track">
-      <div class="bar-fill"></div>
-    </div>
-    <div class="budget-remain">
-      <span>집행률 82%</span>
-      <span class="remain-val">잔여 450,000원</span>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>아이디</th><th class="r">단가</th><th>촬영날짜</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="name">ssu.blog_</span><a class="ig-link" href="https://www.instagram.com/ssu.blog_/reels/" target="_blank">Instagram ↗</a></td>
+            <td class="r price">300,000</td>
+            <td><span class="date-chip">12.4</span></td>
+          </tr>
+          <tr>
+            <td><span class="name">jollypong_o.o</span><a class="ig-link" href="https://www.instagram.com/jollypong_o.o" target="_blank">Instagram ↗</a></td>
+            <td class="r price">250,000</td>
+            <td><span class="date-chip">12.4</span></td>
+          </tr>
+          <tr>
+            <td><span class="name">adele_1017<span class="prepaid">선입금</span></span><a class="ig-link" href="https://www.instagram.com/adele_1017/reels/" target="_blank">Instagram ↗</a></td>
+            <td class="r price">350,000</td>
+            <td><span class="date-chip">12.5</span></td>
+          </tr>
+          <tr>
+            <td><span class="name">gyun_foodstory<span class="prepaid">선입금</span></span><a class="ig-link" href="https://www.instagram.com/gyun_foodstory/" target="_blank">Instagram ↗</a></td>
+            <td class="r price">250,000</td>
+            <td><span class="date-chip">12.7</span></td>
+          </tr>
+          <tr>
+            <td><span class="name">minggeurae</span><a class="ig-link" href="https://www.instagram.com/minggeurae/reels/" target="_blank">Instagram ↗</a></td>
+            <td class="r price">400,000</td>
+            <td><span class="date-chip">12.9</span></td>
+          </tr>
+          <tr>
+            <td><span class="name">ruyuan_food</span><a class="ig-link" href="https://www.instagram.com/ruyuan_food/reels/" target="_blank">Instagram ↗</a></td>
+            <td class="r price">500,000</td>
+            <td><span class="date-chip">12.12</span></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
-  <!-- Table -->
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>아이디</th>
-          <th class="r">단가</th>
-          <th>촬영날짜</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>
-            <span class="name">ssu.blog_</span>
-            <a class="ig-link" href="https://www.instagram.com/ssu.blog_/reels/" target="_blank">Instagram ↗</a>
-          </td>
-          <td class="r price">300,000</td>
-          <td><span class="date-chip">12.4</span></td>
-        </tr>
-        <tr>
-          <td>
-            <span class="name">jollypong_o.o</span>
-            <a class="ig-link" href="https://www.instagram.com/jollypong_o.o" target="_blank">Instagram ↗</a>
-          </td>
-          <td class="r price">250,000</td>
-          <td><span class="date-chip">12.4</span></td>
-        </tr>
-        <tr>
-          <td>
-            <span class="name">adele_1017<span class="prepaid">선입금</span></span>
-            <a class="ig-link" href="https://www.instagram.com/adele_1017/reels/" target="_blank">Instagram ↗</a>
-          </td>
-          <td class="r price">350,000</td>
-          <td><span class="date-chip">12.5</span></td>
-        </tr>
-        <tr>
-          <td>
-            <span class="name">gyun_foodstory<span class="prepaid">선입금</span></span>
-            <a class="ig-link" href="https://www.instagram.com/gyun_foodstory/" target="_blank">Instagram ↗</a>
-          </td>
-          <td class="r price">250,000</td>
-          <td><span class="date-chip">12.7</span></td>
-        </tr>
-        <tr>
-          <td>
-            <span class="name">minggeurae</span>
-            <a class="ig-link" href="https://www.instagram.com/minggeurae/reels/" target="_blank">Instagram ↗</a>
-          </td>
-          <td class="r price">400,000</td>
-          <td><span class="date-chip">12.9</span></td>
-        </tr>
-        <tr>
-          <td>
-            <span class="name">ruyuan_food</span>
-            <a class="ig-link" href="https://www.instagram.com/ruyuan_food/reels/" target="_blank">Instagram ↗</a>
-          </td>
-          <td class="r price">500,000</td>
-          <td><span class="date-chip">12.12</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  <!-- ══ 서울 ══ -->
+  <div id="tab-seoul" class="tab-pane">
+
+    <div class="summary-row">
+      <div class="summary-card">
+        <div class="s-label">총 계약</div>
+        <div class="s-val">4,900,000<span class="s-unit">원</span></div>
+        <div class="s-sub">인플루언서 9명</div>
+      </div>
+      <div class="summary-card">
+        <div class="s-label">지점</div>
+        <div class="s-val">5<span class="s-unit">곳</span></div>
+        <div class="s-sub">성수 · 홍대 · 건대 · 연남 · 명동</div>
+      </div>
+    </div>
+
+    <!-- 성수 -->
+    <div class="branch-section">
+      <div class="branch-header">성수</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>아이디</th><th class="r">단가</th><th>촬영날짜</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="name">juy.note</span><a class="ig-link" href="https://www.instagram.com/juy.note/reels/" target="_blank">Instagram ↗</a></td>
+              <td class="r price">400,000</td>
+              <td><span class="date-chip">12.4</span></td>
+            </tr>
+            <tr>
+              <td><span class="name">j_o_o_sy</span><a class="ig-link" href="https://www.instagram.com/j_o_o_sy/" target="_blank">Instagram ↗</a></td>
+              <td class="r price">350,000</td>
+              <td><span class="date-chip">12.7</span></td>
+            </tr>
+            <tr>
+              <td><span class="name">gamsung_queen<span class="prepaid">선입금</span></span><a class="ig-link" href="https://www.instagram.com/gamsung_queen/" target="_blank">Instagram ↗</a></td>
+              <td class="r price">1,000,000</td>
+              <td><span class="date-chip">12.10</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 홍대 -->
+    <div class="branch-section">
+      <div class="branch-header">홍대</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>아이디</th><th class="r">단가</th><th>촬영날짜</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="name">hid_zip</span><a class="ig-link" href="https://www.instagram.com/hid_zip/reels/" target="_blank">Instagram ↗</a></td>
+              <td class="r price">750,000</td>
+              <td><span class="date-chip">12.7</span></td>
+            </tr>
+            <tr>
+              <td><span class="name">yuura_ii</span><a class="ig-link" href="https://www.instagram.com/yuura_ii" target="_blank">Instagram ↗</a></td>
+              <td class="r price">400,000</td>
+              <td><span class="date-chip">12.9</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 건대 -->
+    <div class="branch-section">
+      <div class="branch-header">건대</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>아이디</th><th class="r">단가</th><th>촬영날짜</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="name">someda._.ily</span><a class="ig-link" href="https://www.instagram.com/someda._.ily/reels/" target="_blank">Instagram ↗</a></td>
+              <td class="r price">700,000</td>
+              <td><span class="date-chip">12.5</span></td>
+            </tr>
+            <tr>
+              <td><span class="name">jjupteacher_k</span><a class="ig-link" href="https://www.instagram.com/jjupteacher_k/reels/" target="_blank">Instagram ↗</a></td>
+              <td class="r price">400,000</td>
+              <td><span class="date-chip">12.7</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 연남 -->
+    <div class="branch-section">
+      <div class="branch-header">연남</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>아이디</th><th class="r">단가</th><th>촬영날짜</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="name">hhh___j_y</span><a class="ig-link" href="https://www.instagram.com/hhh___j_y/reels/" target="_blank">Instagram ↗</a></td>
+              <td class="r price">500,000</td>
+              <td><span class="date-chip">12.4</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 명동 -->
+    <div class="branch-section">
+      <div class="branch-header">명동</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>아이디</th><th class="r">단가</th><th>촬영날짜</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="name">travel_chloee</span><a class="ig-link" href="https://www.instagram.com/travel_chloee/reels/" target="_blank">Instagram ↗</a></td>
+              <td class="r price">400,000</td>
+              <td><span class="date-chip">12.5</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /tab-seoul -->
 </div>
+
+<script>
+  function switchTab(btn, id) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
